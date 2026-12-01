@@ -1,0 +1,93 @@
+public class Produto {
+
+    private String nome;
+    private double preco;
+    private int quantidade;
+
+    // 1º Construtor: nome e preço (quantidade inicial 0)
+    public Produto(String nome, double preco) {
+        this.nome = nome;
+        this.preco = preco;
+        this.quantidade = 0;
+    }
+
+    // 2º Construtor (sobrecarga): delega ao 1º construtor via this(...) e valida o estoque inicial
+    public Produto(String nome, double preco, int quantidadeInicial) {
+        this(nome, preco);
+        adicionarEstoque(quantidadeInicial);
+    }
+
+    // Getters
+    public String getNome() {
+        return this.nome;
+    }
+
+    public double getPreco() {
+        return this.preco;
+    }
+
+    public int getQuantidade() {
+        return this.quantidade;
+    }
+
+    // Setter com validação
+    public void setPreco(double preco) {
+        if (preco <= 0) {
+            System.out.println("Preço inválido.");
+            return;
+        }
+        this.preco = preco;
+    }
+
+    // Sobrecarga 1: adiciona uma quantidade específica
+    public void adicionarEstoque(int qtd) {
+        if (qtd <= 0) {
+            System.out.println("Quantidade inválida.");
+            return;
+        }
+        this.quantidade += qtd;
+    }
+
+    // Desafio (Sobrecarga 2): sem parâmetro, adiciona 1 unidade
+    public void adicionarEstoque() {
+        adicionarEstoque(1);
+    }
+
+    public void removerEstoque(int qtd) {
+        if (qtd <= 0) {
+            System.out.println("Quantidade inválida.");
+            return;
+        }
+        if (qtd > this.quantidade) {
+            System.out.println("Estoque insuficiente.");
+            return;
+        }
+        this.quantidade -= qtd;
+    }
+
+    public double calcularValor() {
+        return this.preco * this.quantidade;
+    }
+
+    public void aplicarDesconto(double percentual) {
+        if (percentual <= 0 || percentual > 50) {
+            System.out.println("Percentual inválido.");
+            return;
+        }
+        this.preco -= this.preco * (percentual / 100.0);
+    }
+
+    public void exibir() {
+        System.out.printf("%s | R$ %.2f | %d un.%n", this.nome, this.preco, this.quantidade);
+    }
+
+    public static void main(String[] args) {
+        Produto caneta = new Produto("Caneta", 2.50, 40);
+        Produto borracha = new Produto("Borracha", 1.20, -5);
+
+        caneta.setPreco(0);
+
+        caneta.exibir();
+        borracha.exibir();
+    }
+}
