@@ -1,77 +1,55 @@
-public class Produto {
+public class MainProduto {
 
-    private String nome;
-    private double preco;
-    private int quantidade;
-
-    public Produto(String nome, double preco) {
-        this.nome = nome;
-        this.preco = preco;
-        this.quantidade = 0;
-    }
-
-    public Produto(String nome, double preco, int quantidadeInicial) {
-        this(nome, preco);
-        adicionarEstoque(quantidadeInicial);
-    }
-
-    public String getNome() {
-        return this.nome;
-    }
-
-    public double getPreco() {
-        return this.preco;
-    }
-
-    public int getQuantidade() {
-        return this.quantidade;
-    }
-
-    public void setPreco(double preco) {
-        if (preco <= 0) {
-            System.out.println("Preço inválido.");
-            return;
+    public static int buscarPorNome(Produto[] produtos, String nomeBuscado) {
+        for (int i = 0; i < produtos.length; i++) {
+            if (produtos[i].getNome().equalsIgnoreCase(nomeBuscado)) {
+                return i;
+            }
         }
-        this.preco = preco;
+        return -1;
     }
 
-    public void adicionarEstoque(int qtd) {
-        if (qtd <= 0) {
-            System.out.println("Quantidade inválida.");
-            return;
+    public static void main(String[] args) {
+        Produto[] produtos = {
+            new Produto("Caneta", 2.50, 40),
+            new Produto("Caderno", 18.90, 7),
+            new Produto("Borracha", 1.20, 15),
+            new Produto("Lápis", 1.50, 30)
+        };
+
+        double totalEstoque = 0.0;
+        Produto menorEstoque = produtos[0];
+        Produto maiorValorEstoque = produtos[0];
+
+        for (int i = 0; i < produtos.length; i++) {
+            produtos[i].exibir();
+
+            totalEstoque += produtos[i].calcularValorTotal();
+
+            if (produtos[i].getQuantidade() < menorEstoque.getQuantidade()) {
+                menorEstoque = produtos[i];
+            }
+
+            if (produtos[i].calcularValorTotal() > maiorValorEstoque.calcularValorTotal()) {
+                maiorValorEstoque = produtos[i];
+            }
         }
-        this.quantidade += qtd;
-    }
 
-    public void adicionarEstoque() {
-        adicionarEstoque(1);
-    }
+        System.out.println();
+        System.out.printf("Total: R$ %.2f%n", totalEstoque);
+        System.out.println("Menor estoque: " + menorEstoque.getNome());
+        System.out.printf(
+            "Maior valor em estoque: %s (R$ %.2f)%n",
+            maiorValorEstoque.getNome(),
+            maiorValorEstoque.calcularValorTotal()
+        );
 
-    public void removerEstoque(int qtd) {
-        if (qtd <= 0) {
-            System.out.println("Quantidade inválida.");
-            return;
-        }
-        if (qtd > this.quantidade) {
-            System.out.println("Estoque insuficiente.");
-            return;
-        }
-        this.quantidade -= qtd;
-    }
+        int posBorracha = buscarPorNome(produtos, "Borracha");
+        int posRegua = buscarPorNome(produtos, "Régua");
 
-    public double calcularValorTotal() {
-        return this.preco * this.quantidade;
-    }
+        String textoBorracha = (posBorracha != -1) ? String.valueOf(posBorracha) : "Não foi encontrado";
+        String textoRegua = (posRegua != -1) ? String.valueOf(posRegua) : "Não foi encontrado";
 
-    public void aplicarDesconto(double percentual) {
-        if (percentual <= 0 || percentual > 50) {
-            System.out.println("Percentual inválido.");
-            return;
-        }
-        this.preco -= this.preco * (percentual / 100.0);
-    }
-
-    public void exibir() {
-        System.out.printf("%s %.2f | %d un.%n", this.nome, this.preco, this.quantidade);
+        System.out.println("Borracha: " + textoBorracha + " | Régua: " + textoRegua);
     }
 }
