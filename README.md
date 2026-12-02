@@ -1,3 +1,5 @@
+<img width="3780" height="1890" alt="WhatsApp Image 2026-12-02 at 19 01 26" src="https://github.com/user-attachments/assets/8c2bdfe2-ed5c-4455-9439-ab6f32550ae6" />
+
 # 💻 Técnico em Desenvolvimento de Sistemas | SENAI
 
 Repositório dedicado ao armazenamento de códigos, projetos e materiais práticos desenvolvidos durante o curso técnico em Desenvolvimento de Sistemas pelo SENAI.
